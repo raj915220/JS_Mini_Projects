@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Modern Calculator</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: #000;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Background Glow */
+
+        body::before {
+            content: "";
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            background: #00bfff;
+            border-radius: 50%;
+            filter: blur(150px);
+            top: -120px;
+            left: -120px;
+            opacity: .35;
+        }
+
+        body::after {
+            content: "";
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            background: #00ff88;
+            border-radius: 50%;
+            filter: blur(150px);
+            bottom: -120px;
+            right: -120px;
+            opacity: .25;
+        }
+
+        /* Calculator */
+
+        .calculator {
+
+            position: relative;
+            z-index: 10;
+
+            width: 390px;
+
+            background: rgba(255, 255, 255, .05);
+
+            backdrop-filter: blur(20px);
+
+            border: 1px solid rgba(255, 255, 255, .08);
+
+            border-radius: 25px;
+
+            padding: 25px;
+
+            display: grid;
+
+            grid-template-columns: repeat(4, 1fr);
+
+            gap: 15px;
+
+            box-shadow:
+                0 0 25px rgba(255, 255, 255, .05);
+
+        }
+
+        /* Display */
+
+        #data {
+
+            grid-column: span 4;
+
+            height: 80px;
+
+            border: none;
+
+            outline: none;
+
+            border-radius: 18px;
+
+            background: #111;
+
+            color: white;
+
+            font-size: 32px;
+
+            text-align: right;
+
+            padding: 20px;
+
+            box-shadow:
+                inset 0 0 10px rgba(255, 255, 255, .08);
+
+        }
+
+        /* Buttons */
+
+        button {
+
+            height: 75px;
+
+            border: none;
+
+            border-radius: 18px;
+
+            background: #171717;
+
+            color: white;
+
+            font-size: 24px;
+
+            font-weight: 600;
+
+            cursor: pointer;
+
+            transition: .3s;
+
+            box-shadow:
+                0 0 8px rgba(255, 255, 255, .05);
+
+        }
+
+        /* Hover */
+
+        button:hover {
+
+            transform: translateY(-4px);
+
+            background: #242424;
+
+            box-shadow:
+                0 0 12px #ffffff,
+                0 0 25px rgba(255, 255, 255, .4),
+                0 0 40px rgba(255, 255, 255, .2);
+
+        }
+
+        /* Click */
+
+        button:active {
+
+            transform: scale(.95);
+
+        }
+
+        /* Operator Buttons */
+
+        .operator {
+
+            color: #00bfff;
+
+        }
+
+        /* AC Button */
+
+        .ac {
+
+            color: #ff4d4d;
+
+        }
+
+        /* Equal Button */
+
+        .equal {
+
+            background: #00c853;
+
+            color: white;
+
+            box-shadow:
+                0 0 15px #00c853,
+                0 0 30px rgba(0, 200, 83, .5);
+
+        }
+
+        .equal:hover {
+
+            background: #00e676;
+
+            box-shadow:
+                0 0 20px #00ff88,
+                0 0 40px #00ff88,
+                0 0 70px rgba(0, 255, 136, .7);
+
+        }
+
+        /* Responsive */
+
+        @media(max-width:450px) {
+
+            .calculator {
+
+                width: 95%;
+                padding: 18px;
+            }
+
+            button {
+
+                height: 65px;
+                font-size: 20px;
+            }
+
+            #data {
+
+                height: 70px;
+                font-size: 26px;
+            }
+
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="calculator">
+
+        <input type="text" id="data" readonly>
+
+        <button class="ac" onclick="num('AC')">AC</button>
+        <button class="operator" onclick="num('%')">%</button>
+        <button class="operator" onclick="num('X')">×</button>
+        <button class="operator" onclick="num('/')">÷</button>
+
+        <button onclick="num('7')">7</button>
+        <button onclick="num('8')">8</button>
+        <button onclick="num('9')">9</button>
+        <button class="operator" onclick="num('*')">*</button>
+
+        <button onclick="num('4')">4</button>
+        <button onclick="num('5')">5</button>
+        <button onclick="num('6')">6</button>
+        <button class="operator" onclick="num('-')">−</button>
+
+        <button onclick="num('1')">1</button>
+        <button onclick="num('2')">2</button>
+        <button onclick="num('3')">3</button>
+        <button class="operator" onclick="num('+')">+</button>
+
+        <button onclick="num('00')">00</button>
+        <button onclick="num('0')">0</button>
+        <button onclick="num('.')">.</button>
+        <button class="equal" onclick="num('=')">=</button>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
